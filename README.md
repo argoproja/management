@@ -1,4 +1,4 @@
-# OmniTensor
+# Personmove
 
 > Your new way to play Sudoku
 
