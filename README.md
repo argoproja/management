@@ -1,4 +1,4 @@
-# Personmove
+# management
 
 > Your new way to play Sudoku
 
