@@ -1,4 +1,4 @@
-# Sudoku Pi
+# diegomscoe/ensembl
 
 > Your new way to play Sudoku
 
