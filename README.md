@@ -1,4 +1,4 @@
-# screener
+# OmniTensor
 
 > Your new way to play Sudoku
 
