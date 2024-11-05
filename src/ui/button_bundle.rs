@@ -1,5 +1,5 @@
 use super::{FlexItemBundle, FlexItemStyle, Interaction};
-use crate::{constants::NORMAL_BUTTON, utils::SpriteExt};
+use crate::{constants::COLOR_BUTTON_BACKGROUND, utils::SpriteExt};
 use bevy::{prelude::*, render::texture::DEFAULT_IMAGE_HANDLE};
 
 /// Marker for buttons.
@@ -7,8 +7,17 @@ use bevy::{prelude::*, render::texture::DEFAULT_IMAGE_HANDLE};
 pub struct Button;
 
 /// Marks a button as secondary.
+#[derive(Clone, Component, Default)]
+pub enum ButtonType {
+    #[default]
+    Primary,
+    Secondary,
+    Ternary,
+}
+
+/// Marker for button borders.
 #[derive(Clone, Component)]
-pub struct Secondary;
+pub struct Border;
 
 /// A UI button with text that is also a flex item.
 #[derive(Bundle, Clone)]
@@ -27,10 +36,10 @@ pub struct ButtonBundle {
 }
 
 impl ButtonBundle {
-    pub fn with_style(style: FlexItemStyle) -> Self {
+    pub fn from_style(style: FlexItemStyle) -> Self {
         Self {
-            flex: FlexItemBundle::with_style(style),
-            background: Sprite::from_color(NORMAL_BUTTON),
+            flex: FlexItemBundle::from_style(style),
+            background: Sprite::from_color(COLOR_BUTTON_BACKGROUND),
             transform: Transform::from_translation(Vec3::new(0., 0., 1.)),
             ..default()
         }
